@@ -1,0 +1,18 @@
+# Force .h header files to be counted as C instead of C++
+*.h linguist-language=C
+
+# Ensure .c files are explicitly tracked as C
+*.c linguist-language=C
+
+# Ignore build directories, compiled binaries, and object files
+build/** linguist-generated=true
+bin/** linguist-generated=true
+obj/** linguist-generated=true
+*.o linguist-generated=true
+*.out linguist-generated=true
+*.exe linguist-generated=true
+
+# Ignore third-party or vendor libraries
+vendor/** linguist-vendored
+third_party/** linguist-vendored
+deps/** linguist-vendored
