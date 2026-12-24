@@ -1,9 +1,14 @@
 CC ?= cc
-CFLAGS ?= -O2 -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow
-CPPFLAGS ?= -Isrc
+
+CPPFLAGS += -Isrc
+CFLAGS ?= -O2
+CFLAGS += -std=c11 -Wall -Wextra -Wpedantic \
+          -Wconversion -Wshadow
+
 TARGET = build/cnet_sentinel
 
 .PHONY: all clean test demo
+
 all: $(TARGET)
 
 $(TARGET): src/cnet_sentinel.c
@@ -19,5 +24,9 @@ test: $(TARGET)
 
 demo: $(TARGET)
 	mkdir -p output
-	$(TARGET) --read samples/demo.pcap --output output/flows.jsonl --port-scan-threshold 5 --rate-threshold 5 --byte-threshold 100000
+	$(TARGET) --read samples/demo.pcap \
+	    --output output/flows.jsonl \
+	    --port-scan-threshold 5 \
+	    --rate-threshold 5 \
+	    --byte-threshold 100000
 	cat output/flows.jsonl
