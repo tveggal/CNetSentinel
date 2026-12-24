@@ -1,4 +1,0 @@
-build/
-output/*.jsonl
-__pycache__/
-*.core
